@@ -121,6 +121,122 @@
               "callers": [
                 "*"
               ]
+            },
+            {
+              "skill": "store-vectors",
+              "protocol": "http",
+              "method": "POST",
+              "path": "/vectors",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Element-Key",
+              "input": {
+                "collection": "faq",
+                "text": "Delivery takes two days.",
+                "refTable": "faq",
+                "refId": "17"
+              },
+              "output": {
+                "ok": true,
+                "id": "p1",
+                "dims": 384,
+                "model": "paraphrase-multilingual-MiniLM-L12-v2",
+                "index": "partitioned"
+              },
+              "errors": {
+                "400": "collection is required · text is required · query or embedding is required · reserved-prefix · expected 384 dims",
+                "401": "bad_element_key",
+                "404": "through the tunnel; DELETE of a record that is not yours"
+              },
+              "callers": [
+                "*"
+              ],
+              "keyNote": "X-Element-Key = ELEMENT_KEY (<element id>.<mac>, written by the node installer): the caller's own collections only. The core and the native elements send X-Data-Secret (DATA_SECRET) instead and see the whole store."
+            },
+            {
+              "skill": "search-vectors",
+              "protocol": "http",
+              "method": "POST",
+              "path": "/vectors/search",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Element-Key",
+              "input": {
+                "collection": "faq",
+                "query": "How long is shipping?",
+                "k": 3
+              },
+              "output": {
+                "ok": true,
+                "scanned": 1,
+                "index": "partitioned",
+                "indexed": true,
+                "results": [
+                  {
+                    "id": "p1",
+                    "collection": "faq",
+                    "refTable": "faq",
+                    "refId": "17",
+                    "text": "Delivery takes two days.",
+                    "score": 0.49
+                  }
+                ]
+              },
+              "errors": {
+                "400": "collection is required · text is required · query or embedding is required · reserved-prefix · expected 384 dims",
+                "401": "bad_element_key",
+                "404": "through the tunnel; DELETE of a record that is not yours"
+              },
+              "callers": [
+                "*"
+              ],
+              "keyNote": "X-Element-Key = ELEMENT_KEY (<element id>.<mac>, written by the node installer): the caller's own collections only. The core and the native elements send X-Data-Secret (DATA_SECRET) instead and see the whole store."
+            },
+            {
+              "skill": "store-vectors",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/vectors/:id",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Element-Key",
+              "output": {
+                "ok": true,
+                "deleted": 1
+              },
+              "errors": {
+                "400": "collection is required · text is required · query or embedding is required · reserved-prefix · expected 384 dims",
+                "401": "bad_element_key",
+                "404": "through the tunnel; DELETE of a record that is not yours"
+              },
+              "callers": [
+                "*"
+              ],
+              "keyNote": "X-Element-Key = ELEMENT_KEY (<element id>.<mac>, written by the node installer): the caller's own collections only. The core and the native elements send X-Data-Secret (DATA_SECRET) instead and see the whole store.",
+              "input": {
+                "id": "p1"
+              }
+            },
+            {
+              "skill": "vector-store-status",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/vectors/status",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Element-Key",
+              "output": {
+                "ok": true,
+                "configured": true,
+                "model": "paraphrase-multilingual-MiniLM-L12-v2",
+                "dims": 384,
+                "index": "partitioned",
+                "indexed": true,
+                "count": 0
+              },
+              "errors": {
+                "401": "bad_element_key"
+              },
+              "callers": [
+                "*"
+              ],
+              "keyNote": "X-Element-Key = ELEMENT_KEY (<element id>.<mac>, written by the node installer): the caller's own collections only. The core and the native elements send X-Data-Secret (DATA_SECRET) instead and see the whole store."
             }
           ],
           "consumes": [
@@ -361,6 +477,68 @@
       ],
       "examples": [
         "Save this hero section for everyone"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "store-vectors",
+      "name": "Store a text as a vector",
+      "description": "keeps a piece of text as a vector in a named collection of the caller; the vector is counted by the node's embeddings element (384 numbers), or a ready one of that size is taken; the same id replaces; an element's own key gives it only its own collections. Not over A2A: an HTTP door — POST REMOTE_DATA_URL/vectors (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "vectors",
+        "embeddings",
+        "store",
+        "collection",
+        "http-door"
+      ],
+      "examples": [
+        "Keep «Delivery takes two days.» in my collection faq"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "search-vectors",
+      "name": "Find texts by meaning",
+      "description": "finds the records closest in meaning to a question, in any language, in one collection or in all of the caller's own, with a cosine score, nearest first. Not over A2A: an HTTP door — POST REMOTE_DATA_URL/vectors/search (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "vectors",
+        "semantic-search",
+        "similarity",
+        "find",
+        "http-door"
+      ],
+      "examples": [
+        "Find in my collection faq what answers «How long is shipping?»"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "vector-store-status",
+      "name": "State of the vector store",
+      "description": "the model and size of the vectors, the index mode and how many records the caller holds. Not over A2A: an HTTP door — GET REMOTE_DATA_URL/vectors/status (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "vectors",
+        "status",
+        "model",
+        "http-door"
+      ],
+      "examples": [
+        "Which model counts the vectors and how many records do I have?"
       ],
       "inputModes": [
         "application/json"

@@ -42,11 +42,12 @@ doors and `/capabilities` on that element's own collections only (see «Whose ve
 | `/vectors/:id` | DELETE | `{ ok, deleted }`; an element: another's or a missing id → 404 |
 | `/vectors/status` | GET | `{ ok, configured, model, dims, embeddings, setAside, index, indexed, extension, count }` — `configured`: the node's `embeddings` answers ready with this store's model; an element: `count` of its own records, no `setAside` |
 
-Example — store a paragraph and find it again (through the database element, as every consumer does):
+Example — an element stores a paragraph in its own collection and finds it again (through the database element, as every
+consumer does; the core and the native elements send `X-Data-Secret: DATA_SECRET` instead of the element key):
 
 ```js
 const base = process.env.REMOTE_DATA_URL
-const headers = { 'X-Data-Secret': process.env.DATA_SECRET, 'Content-Type': 'application/json' }
+const headers = { 'X-Element-Key': process.env.ELEMENT_KEY, 'Content-Type': 'application/json' }
 await fetch(`${base}/vectors`, { method: 'POST', headers,
   body: JSON.stringify({ collection: 'faq', text: 'Delivery takes two days.', refTable: 'faq', refId: '17' }) })
 const r = await fetch(`${base}/vectors/search`, { method: 'POST', headers,
