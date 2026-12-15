@@ -237,6 +237,62 @@
                 "*"
               ],
               "keyNote": "X-Element-Key = ELEMENT_KEY (<element id>.<mac>, written by the node installer): the caller's own collections only. The core and the native elements send X-Data-Secret (DATA_SECRET) instead and see the whole store."
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/vectors/elements/:id",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Data-Secret",
+              "input": {
+                "id": "dqtfc"
+              },
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "held": {
+                  "count": 3,
+                  "bytes": 4872
+                }
+              },
+              "errors": {
+                "400": "bad-element-id (^[a-z][a-z0-9]{4,23}$, not node)",
+                "401": "data-key-required",
+                "403": "not-for-an-element (X-Element-Key) · a session"
+              },
+              "callers": [
+                "core"
+              ],
+              "keyNote": "Node step 978: the core's deletion door asks what this store holds of an element and clears it — every collection and vector under el/<id>/; another element's place and the node's own names are never touched. X-Data-Secret (DATA_SECRET) only."
+            },
+            {
+              "skill": "element-place",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/vectors/elements/:id",
+              "base": "REMOTE_DATA_URL (the data element passes /vectors/* here unchanged)",
+              "key": "X-Data-Secret",
+              "input": {
+                "id": "dqtfc"
+              },
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "removed": {
+                  "count": 3,
+                  "bytes": 4872
+                }
+              },
+              "errors": {
+                "400": "bad-element-id (^[a-z][a-z0-9]{4,23}$, not node)",
+                "401": "data-key-required",
+                "403": "not-for-an-element (X-Element-Key) · a session"
+              },
+              "callers": [
+                "core"
+              ],
+              "keyNote": "Node step 978: the core's deletion door asks what this store holds of an element and clears it — every collection and vector under el/<id>/; another element's place and the node's own names are never touched. X-Data-Secret (DATA_SECRET) only."
             }
           ],
           "consumes": [
@@ -539,6 +595,27 @@
       ],
       "examples": [
         "Which model counts the vectors and how many records do I have?"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "element-place",
+      "name": "An element's place in the store",
+      "description": "for the core only, with the node data key: what this store holds of one element (its collections and vectors, count and bytes) and, when the element is deleted, all of it removed; an element with nothing answers zeros. Not over A2A: an HTTP door — GET and DELETE REMOTE_DATA_URL/vectors/elements/<id> (extension https://fractera.ai/a2a/ext/node/v1, «doors»)",
+      "tags": [
+        "vectors",
+        "element",
+        "delete",
+        "cleanup",
+        "http-door"
+      ],
+      "examples": [
+        "Clear everything the store keeps of the deleted element dqtfc"
       ],
       "inputModes": [
         "application/json"

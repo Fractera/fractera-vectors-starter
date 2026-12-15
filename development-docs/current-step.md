@@ -2,9 +2,9 @@
 
 **Active step:** none.
 
-**Last change:** step 1 (core step 859-3) closed — the passport and the A2A card tell a caller the key (X-Element-Key for an
-element, X-Data-Secret for the core and natives), the address REMOTE_DATA_URL/vectors, the store and search JSON, the embeddings
-element (`steps-done/1.md`).
+**Last change:** step 2 (node step 978) closed — `GET/DELETE /vectors/elements/<id>`, the node data key only: what this store holds
+of an element and everything of it removed when the element is deleted (`steps-done/2.md`). Not deployed, not pushed: the core
+releases it.
 
 **Next action:** wait for the person's task.
 

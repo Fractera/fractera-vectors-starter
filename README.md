@@ -40,6 +40,8 @@ doors and `/capabilities` on that element's own collections only (see «Whose ve
 | `/vectors` | POST | `{ id?, collection, text, embedding?, refTable?, refId? }` → `{ ok, id, dims, model, index }`; same `id` replaces — an element's only its own |
 | `/vectors/search` | POST | `{ collection?, query \| embedding, k? }` (k ≤ 100) → `{ ok, scanned, index, indexed, results }`; no `collection` — the node: the whole store, an element: each of its own collections |
 | `/vectors/:id` | DELETE | `{ ok, deleted }`; an element: another's or a missing id → 404 |
+| `/vectors/elements/:id` | GET | node data key only (`X-Data-Secret`; an element's key → 403, none → 401; id `^[a-z][a-z0-9]{4,23}$`, else 400): `{ ok, element, held: { count, bytes } }` — what the store keeps of that element, nothing changed (node step 978) |
+| `/vectors/elements/:id` | DELETE | the same key: every collection and vector of that element (`el/<id>/…`) gone → `{ ok, element, removed: { count, bytes } }`; nothing held → the same 200 with zeros; another element's and the node's names untouched. The core's deletion door calls it |
 | `/vectors/status` | GET | `{ ok, configured, model, dims, embeddings, setAside, index, indexed, extension, count }` — `configured`: the node's `embeddings` answers ready with this store's model; an element: `count` of its own records, no `setAside` |
 
 Example — an element stores a paragraph in its own collection and finds it again (through the database element, as every
