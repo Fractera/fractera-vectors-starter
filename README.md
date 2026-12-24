@@ -37,20 +37,76 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-vector-database-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-vector-database-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-pinecone-and-qdrant) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the vector database starter does
+## What the vector database starter solves
+
+A customer writes "when will it get here", the page says "delivery", and a search by words finds nothing. The usual cure is a model, a vector database and code between them. Here it is one service and two calls.
+
+A tea shop puts the ninety answers of its help page into one collection. A customer writes "when will it get here?", and the agent opens the answer about delivery.
+
+## What is new
+
+- **Text in, text out.** You never handle a vector, and the model always fits the index.
+- **One index, separate shelves.** A search opens the shelf of its app and nothing else.
+- **It does not lie when broken.** A failed index falls back to a slow honest search and tells you why.
+
+## Why every Fractera server has it
+
+The memory, the cards of the services and the search for the right agent need it before you build anything. As a service of its own it serves your apps too, each with its own collections.
+
+## What is inside
+
+- Index: sqlite-vec 0.1, a vec0 table. Divided by collections, nearest rows only.
+- Records: SQLite, better-sqlite3 11. The text, your table and number, the owner.
+- Numbers: the service of local embeddings. 384 numbers, about 50 languages.
+- Score: exact cosine. Counted again for the rows found.
+- Lock: HMAC-SHA256 key of the app. Only its own collections.
+- Doors: Next.js 16.2, HTTP. Four calls.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /vectors` | a collection, a text, your table and number | the record; the same id replaces it |
+| `POST /vectors/search` | a collection, a question, how many (up to 100) | texts with scores, the closest first |
+| `DELETE /vectors/<id>` | the id | deleted or 404 if it is not yours |
+| `GET /vectors/status` | the key | the model, the state of the index, your count |
+
+```
+POST /vectors
+{ "collection": "faq", "text": "Delivery takes two days.", "refId": "17" }
+
+POST /vectors/search
+{ "collection": "faq", "query": "How long is shipping?", "k": 3 }
+```
+
+## What you get
 
 - **Search by meaning.** «How long is shipping?» finds «Delivery takes two days».
 - **Collections.** Every app has its own and cannot look into a neighbour's.
 - **No key, no cloud.** The numbers are counted by the neighbour service [embeddings](https://github.com/Fractera/fractera-embeddings-starter) on the same machine.
 - **Honest speed.** The search reads one collection and only its nearest rows. If the index fails, it says so and searches the slow way instead of returning nothing.
 
-For example: a tea shop puts the ninety answers of its help page into one collection. A customer writes "when will it get here?", and the agent opens the answer about delivery.
+## Compared with Pinecone and Qdrant
+
+|  | This starter | Pinecone | Qdrant Cloud |
+|---|---|---|---|
+| Where the data is | your computer | their cloud | their cloud or your servers |
+| Start | installed with the node | an account and a key | an account and a key |
+| Free of charge | without a limit | a starter plan with limits | 1 GB of memory, 4 GB of disk |
+| Paid | none | $20 a month, then from $50 | by usage |
+| Numbers from text | inside, free | inside, by tokens | inside for chosen models |
+| Search by words and meaning together | no | yes | yes |
+| Millions of records | not measured | made for it | made for it |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+Millions of vectors, search by words and meaning together, a cluster: Qdrant or Pinecone.
 
 ## How it works
 
