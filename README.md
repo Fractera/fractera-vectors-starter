@@ -1,7 +1,7 @@
-# Self-hosted vector database for AI agents
+# Vector database starter: self-hosted search by meaning on sqlite-vec
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm"><img src="public/images/readme/self-hosted-vector-database.jpg" alt="Fractera | Self-hosted vector database for AI agents" width="880"></a>
+  <a href="https://fractera.ai/en/starters/vector-database"><img src="public/images/readme/vector-database-starter.jpg" alt="Fractera | Vector database starter: self-hosted search by meaning on sqlite-vec" width="880"></a>
 </p>
 
 **Ask in your own words, find a text written in others.** This service keeps pieces of text as vectors and finds the closest ones to a question. It works on your computer, inside a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node, and needs no key.
@@ -37,24 +37,26 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-vector-database-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the vector database starter does
 
 - **Search by meaning.** «How long is shipping?» finds «Delivery takes two days».
 - **Collections.** Every app has its own and cannot look into a neighbour's.
 - **No key, no cloud.** The numbers are counted by the neighbour service [embeddings](https://github.com/Fractera/fractera-embeddings-starter) on the same machine.
 - **Honest speed.** The search reads one collection and only its nearest rows. If the index fails, it says so and searches the slow way instead of returning nothing.
 
+For example: a tea shop puts the ninety answers of its help page into one collection. A customer writes "when will it get here?", and the agent opens the answer about delivery.
+
 ## How it works
 
 You send a text with the name of a collection. The service gets 384 numbers for it, puts them into an sqlite-vec index, and later compares your question with them. Your app keeps its own names, and the service adds the border between apps by itself.
 
-More about it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
+The same starter told at length, with a call you can copy: [Vector database starter](https://fractera.ai/en/starters/vector-database). The idea behind it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
 
 ## Where it ends
 
