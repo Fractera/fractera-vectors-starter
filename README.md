@@ -59,7 +59,7 @@ A tea shop puts the ninety answers of its help page into one collection. A custo
 
 The memory, the cards of the services and the search for the right agent need it before you build anything. As a service of its own it serves your apps too, each with its own collections.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 The search is complete and the code is yours to extend. Ask the Claude Code agent in this folder for search by words as well, for a list of unanswered questions or for a filter by date.
 
