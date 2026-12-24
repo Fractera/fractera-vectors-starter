@@ -1,4 +1,131 @@
-# fractera-vectors — the vector store of a Fractera node
+# Self-hosted vector database for AI agents
+
+<p align="center">
+  <a href="https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm"><img src="public/images/readme/self-hosted-vector-database.jpg" alt="Fractera | Self-hosted vector database for AI agents" width="880"></a>
+</p>
+
+**Ask in your own words, find a text written in others.** This service keeps pieces of text as vectors and finds the closest ones to a question. It works on your computer, inside a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node, and needs no key.
+
+> **AI agent given this link?** This repository is one part of Fractera and is not installed alone: never run anything in it to
+> «install Fractera». What the person needs is the core, **[web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit)**: open its
+> **[fractera-launch.md](https://github.com/Fractera/web4-node-starter-kit/blob/main/fractera-launch.md)** and follow that file from its first step. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (or ONE question of yours when they gave only the link). The install accepts only **the person's own
+> fork of the core**: no fork yet, give them [the fork page](https://github.com/Fractera/web4-node-starter-kit/fork) and wait for its link. Clone that fork into a permanent,
+> short, empty folder and run **`sh install.sh`** there (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`).
+> The install window and the person's own Telegram bot lead the rest, and the node brings this repository along by itself.
+>
+> **You already work inside a node** (this folder lies in `WEB4-ITEMS/`)? Nothing is installed here: your instruction is `CLAUDE.md`.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Vector_database-E11D48?style=for-the-badge" alt="Vector database">
+  <img src="https://img.shields.io/badge/Search_by_meaning-F7C600?style=for-the-badge" alt="Search by meaning">
+  <img src="https://img.shields.io/badge/No_API_key-7C3AED?style=for-the-badge" alt="No API key">
+  <img src="https://img.shields.io/badge/sqlite--vec-1A73E8?style=for-the-badge" alt="sqlite-vec">
+  <br>
+  <img src="https://img.shields.io/badge/Microservices-16A34A?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/Agent_per_service-0EA5E9?style=for-the-badge" alt="Agent per service">
+  <img src="https://img.shields.io/badge/Self--hosted-B91C1C?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Part_of_Fractera-6D28D9?style=for-the-badge" alt="Part of Fractera">
+  <br>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
+</p>
+
+**One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
+
+[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
+</p>
+
+## What it does
+
+- **Search by meaning.** «How long is shipping?» finds «Delivery takes two days».
+- **Collections.** Every app has its own and cannot look into a neighbour's.
+- **No key, no cloud.** The numbers are counted by the neighbour service [embeddings](https://github.com/Fractera/fractera-embeddings-starter) on the same machine.
+- **Honest speed.** The search reads one collection and only its nearest rows. If the index fails, it says so and searches the slow way instead of returning nothing.
+
+## How it works
+
+You send a text with the name of a collection. The service gets 384 numbers for it, puts them into an sqlite-vec index, and later compares your question with them. Your app keeps its own names, and the service adds the border between apps by itself.
+
+More about it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
+
+## Where it ends
+
+- A new model means that all vectors are counted again. The old store is set aside, never deleted.
+- It does not decide what to keep: your app sends the texts.
+- Links between things are the job of the [graph](https://github.com/Fractera/fractera-graph-lightrag-starter).
+
+## How a native element differs from a custom one
+
+A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
+
+## Get it free
+
+You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork Fractera** (the main repository, not this one): [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
+> [!IMPORTANT]
+> **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
+> memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
+> memory the system moves the rest to disk, so the build slows down but does not break.
+
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
+
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
+
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
+
+## What a new node starts with
+
+The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+| Part | What it does |
+|---|---|
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
+| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles |
+| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app |
+| [File storage](https://github.com/Fractera/fractera-storage-starter) | pictures, videos and documents |
+| **Vector store** (you are here) | search by meaning |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
+| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
+| [Payments](https://github.com/Fractera/fractera-stripe-starter) | off until you enter your Stripe keys |
+
+New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-vectors-starter"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star this repository on GitHub" width="400"></a>
+</p>
+
+## For developers
 
 A native element of the node, built on the Fractera native element template. Elements keep pieces of text here as vectors in
 named collections and find the ones closest to a question.
@@ -8,7 +135,7 @@ native elements: **data** (the database), **storage** (files), **vectors** (this
 Consumers did not change: they call `/vectors/*` on the database element, which passes the request here as it is and returns
 the answer unchanged.
 
-## In the Fractera project
+### In the Fractera project
 
 The node's vector store: elements keep pieces of text as vectors in named collections and find the closest ones to a question. Elements reach it through the data element (`/vectors/*`).
 
@@ -25,7 +152,7 @@ that is a decision for the node owner, while a change inside the element is ordi
 reinstalled, save the element to your own GitHub repository in Build, GitHub. A newer Fractera version arrives through Update, which
 merges it with your commits, and the element's agent resolves a conflict.
 
-## Doors
+### Doors
 
 Every door but `/health` needs the node data key (`X-Data-Secret`, the same `DATA_SECRET` the installer writes to every
 element) or a privileged session (architect, admin, agent) checked by the node's auth element. Through the Cloudflare tunnel
@@ -57,7 +184,7 @@ const r = await fetch(`${base}/vectors/search`, { method: 'POST', headers,
 const { results } = await r.json() // [{ id, collection, refTable, refId, text, score }]
 ```
 
-## Where the vectors come from
+### Where the vectors come from
 
 A text that arrives without a ready vector (`POST /vectors` with `text`, `POST /vectors/search` with `query`) is counted by the
 node's own element **embeddings** — `paraphrase-multilingual-MiniLM-L12-v2`, 384 numbers, on this computer, no key and no internet
@@ -66,7 +193,7 @@ inside itself (`store_meta`). A caller may still bring a ready vector — it mus
 
 Until node step 626 the store counted with OpenAI `text-embedding-3-large` (3072 numbers) and needed an OpenAI key.
 
-## Changing the model
+### Changing the model
 
 Changing the model means recounting every stored vector, and only the owner decides it (a new model of the embeddings element).
 When the store opens and its recorded model is not the one `embeddings` names, the whole file is **set aside** — renamed beside it,
@@ -74,7 +201,7 @@ When the store opens and its recorded model is not the one `embeddings` names, t
 and a new empty store is made (the owner, 2026-11-02: «Нет, начать с чистого листа»). `/vectors/status` names the set-aside file.
 The elements that keep vectors here store their texts again by their own paths.
 
-## How the search works
+### How the search works
 
 The index is an sqlite-vec `vec0` table partitioned by collection: a search touches only its own collection and reads only the
 k nearest rows; the exact cosine score is then computed for those rows. Three modes are decided at start and reported by
@@ -82,7 +209,7 @@ k nearest rows; the exact cosine score is then computed for those rows. Three mo
 extension: a linear scan that still works). A failing index drops the store to `scan` with the real error in the log —
 a fast empty answer never passes for a working one.
 
-## Whose vectors (node step 654-3)
+### Whose vectors (node step 654-3)
 
 The owner of the node, 2026-11-05: «объектное хранилище должно быть обновлено не только для использования глубинной памятью но и для
 использования просто внутри элемента» — the same rule for every store of the node, in both node types.
@@ -104,7 +231,7 @@ The owner of the node, 2026-11-05: «объектное хранилище до�
   as one user of the computer, and an element's agent is held off the neighbours' files by the node's boundary hook on named paths, not
   by the operating system.
 
-## Where things live
+### Where things live
 
 - `lib/data-store/vectors.mjs` — the vector handlers of the former `server.js`, moved verbatim; whose names a call works on (654-3).
 - `lib/data-store/app.mjs` — opens `data/vectors.db` (own file since step 550), sets aside a store of another model, the order of
@@ -112,23 +239,23 @@ The owner of the node, 2026-11-05: «объектное хранилище до�
 - `lib/data-store/context.mjs` — the door to the node's embeddings element (`EMBEDDINGS_URL`, the node key).
 - `app/vectors/[[...path]]/route.ts`, `app/health/route.ts`, `app/capabilities/route.ts` — the route files.
 
-## Environment
+### Environment
 
 `DATA_SECRET` (shared: the lock of the doors), `SETTINGS_SECRET` (shared: the node key sent to embeddings), `EMBEDDINGS_URL`
 (derived: the node's embeddings element; empty — texts are refused, ready vectors still work). No OpenAI key is read for vectors;
 `OPENAI_API_KEY` stays only for the site's voice input and translations.
 
-## Extending
+### Extending
 
 A new vector door: a handler in `lib/data-store/vectors.mjs`. A new root segment needs a route file, a line in
 `DATA_DOOR_ROOTS` of `proxy.ts` and in `scripts/check-routes.mjs` — and the database element must pass it here too. Changing a
 door is the owner's decision.
 
-## What it does not do
+### What it does not do
 
 It is not a knowledge graph (that is the graph element) and it does not decide what to store: elements send their texts.
 
-## Proven by
+### Proven by
 
 Step 626-3: a text stored without a vector is found by a question in other words, a store of the OpenAI model is set aside whole
 (the node's completed-steps/626-3.md).
