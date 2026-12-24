@@ -59,6 +59,12 @@ A tea shop puts the ninety answers of its help page into one collection. A custo
 
 The memory, the cards of the services and the search for the right agent need it before you build anything. As a service of its own it serves your apps too, each with its own collections.
 
+## Claude Code lives inside: finish it for yourself
+
+The search is complete and the code is yours to extend. Ask the Claude Code agent in this folder for search by words as well, for a list of unanswered questions or for a filter by date.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Index: sqlite-vec 0.1, a vec0 table. Divided by collections, nearest rows only.
