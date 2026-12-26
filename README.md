@@ -43,9 +43,7 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the vector database starter solves">
-
-## What the vector database starter solves
+## <img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the vector database starter solves">What the vector database starter solves
 
 A customer writes "when will it get here", the page says "delivery", and a search by words finds nothing. The usual cure is a model, a vector database and code between them. Here it is one service and two calls.
 
@@ -59,17 +57,13 @@ A tea shop puts the ninety answers of its help page into one collection. A custo
 - **One index, separate shelves.** A search opens the shelf of its app and nothing else.
 - **It does not lie when broken.** A failed index falls back to a slow honest search and tells you why.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
-
-## Why every Fractera server has it
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">Why every Fractera server has it
 
 The memory, the cards of the services and the search for the right agent need it before you build anything. As a service of its own it serves your apps too, each with its own collections.
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
-
-## A Claude Code agent lives inside: finish it for yourself
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">A Claude Code agent lives inside: finish it for yourself
 
 The search is complete and the code is yours to extend. Ask the Claude Code agent in this folder for search by words as well, for a list of unanswered questions or for a filter by date.
 
@@ -126,9 +120,7 @@ The facts about the others are from their own pages, 24 December 2026.
 
 Millions of vectors, search by words and meaning together, a cluster: Qdrant or Pinecone.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-records.webp" alt="Fractera | How it works">
-
-## How it works
+## <img align="left" width="150" height="164" src="public/images/readme/launch-records.webp" alt="Fractera | How it works">How it works
 
 You send a text with the name of a collection. The service gets 384 numbers for it, puts them into an sqlite-vec index, and later compares your question with them. Your app keeps its own names, and the service adds the border between apps by itself.
 
@@ -142,17 +134,13 @@ The same starter told at length, with a call you can copy: [Vector database star
 - It does not decide what to keep: your app sends the texts.
 - Links between things are the job of the [graph](https://github.com/Fractera/fractera-graph-lightrag-starter).
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
-
-## How a native element differs from a custom one
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
-
-## Get it free
+## <img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
 
@@ -187,9 +175,7 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
-
-## What a new node starts with
+## <img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
 
